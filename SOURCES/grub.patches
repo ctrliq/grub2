@@ -269,3 +269,4 @@ Patch0268: 0268-Fix-PRIxGRUB_EFI_STATUS-definition.patch
 Patch0269: 0269-TPM-Print-messages-if-measuraments-fail-as-debug-ins.patch
 Patch0270: 0270-unix-platform-Initialize-variable-to-fix-grub-instal.patch
 Patch0271: 0271-blscfg-add-a-space-char-when-appending-fields-for-va.patch
+Patch0272: 0272-envblk-Fix-buffer-overrun-when-attempting-to-shrink-.patch
