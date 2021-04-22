@@ -502,10 +502,13 @@ fi
 %endif
 
 %changelog
-* Sun Apr 11 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-90
+* Thu Apr 22 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-90
+- Cleaning up grup.macro extra signing certs
+
+* Thu Apr 22 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-90
 - Adding Rocky testing CA, CERT and sbat files
 
-* Sun Apr 11 2021 Rich Alloway <ralloway@perforce.com> - 2.02-90
+* Thu Apr 22 2021 Rich Alloway <ralloway@perforce.com> - 2.02-90
 - Apply Rocky Linux debranding changes
 
 * Thu Feb 25 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-90.el8_3.1
