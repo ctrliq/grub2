@@ -4,63 +4,64 @@
 %undefine _missing_build_ids_terminate_build
 %global _configure_gnuconfig_hack 0
 
-Name:                  grub2
-Epoch:                 1
-Version:               2.02
-Release:               90%{?dist}.1
-Summary:               Bootloader with support for Linux, Multiboot and more
-Group:                 System Environment/Base
-License:               GPLv3+
-URL:                   http://www.gnu.org/software/grub/
-Obsoletes:             grub < 1:0.98
-Source0:               ftp://alpha.gnu.org/gnu/grub/grub-%{tarversion}.tar.xz
+Name:                 grub2
+Epoch:                1
+Version:              2.02
+Release:              99%{?dist}
+Summary:              Bootloader with support for Linux, Multiboot and more
+Group:                System Environment/Base
+License:              GPLv3+
+URL:                  http://www.gnu.org/software/grub/
+Obsoletes:            grub < 1:0.98
+Source0:              ftp://alpha.gnu.org/gnu/grub/grub-%{tarversion}.tar.xz
 #Source0:	ftp://ftp.gnu.org/gnu/grub/grub-%%{tarversion}.tar.xz
-Source1:               grub.macros
-Source2:               grub.patches
-Source3:               release-to-master.patch
-Source4:               http://unifoundry.com/unifont-5.1.20080820.pcf.gz
-Source5:               theme.tar.bz2
-Source6:               gitignore
-Source8:               strtoull_test.c
-Source9:               20-grub.install
-Source12:              99-grub-mkconfig.install
-Source13:              rockylinuxbootsigningca101test.cer
-Source14:              rockylinuxbootsigningcert101test.cer
-Source15:              sbat.csv.in
+Source1:              grub.macros
+Source2:              grub.patches
+Source3:              release-to-master.patch
+Source4:              http://unifoundry.com/unifont-5.1.20080820.pcf.gz
+Source5:              theme.tar.bz2
+Source6:              gitignore
+Source8:              strtoull_test.c
+Source9:              20-grub.install
+Source12:             99-grub-mkconfig.install
+Source16:             redhatsecureboot502.cer
+Source17:             sbat.csv.in
 
+Source90000:          rockylinuxsecurebootca101test.der
+Source90001:          rockylinuxsecurebootcert101test.der
 
 %include %{SOURCE1}
 
 # generate with do-rebase
 %include %{SOURCE2}
 
-BuildRequires:         gcc efi-srpm-macros
-BuildRequires:         flex bison binutils python3-devel
-BuildRequires:         ncurses-devel xz-devel bzip2-devel
-BuildRequires:         freetype-devel libusb-devel
-BuildRequires:         rpm-devel
-BuildRequires:         rpm-devel rpm-libs
-BuildRequires:         autoconf automake autogen device-mapper-devel
-BuildRequires:         freetype-devel gettext-devel git
-BuildRequires:         texinfo
-BuildRequires:         dejavu-sans-fonts
-BuildRequires:         help2man
+BuildRequires:        gcc efi-srpm-macros
+BuildRequires:        flex bison binutils python3-devel
+BuildRequires:        ncurses-devel xz-devel bzip2-devel
+BuildRequires:        freetype-devel libusb-devel
+BuildRequires:        rpm-devel
+BuildRequires:        rpm-devel rpm-libs
+BuildRequires:        autoconf automake autogen device-mapper-devel
+BuildRequires:        freetype-devel gettext-devel git
+BuildRequires:        texinfo
+BuildRequires:        dejavu-sans-fonts
+BuildRequires:        help2man
 # For %%_userunitdir macro
-BuildRequires:         systemd
+BuildRequires:        systemd
 %ifarch %{efi_arch}
-BuildRequires:         pesign >= 0.99-8
+BuildRequires:        pesign >= 0.99-8
 %endif
 %if %{?_with_ccache: 1}%{?!_with_ccache: 0}
-BuildRequires:         ccache
+BuildRequires:        ccache
 %endif
 
-ExcludeArch:           s390 s390x %{arm}
-Obsoletes:             %{name} <= %{evr}
+ExcludeArch:          s390 s390x %{arm}
+Obsoletes:            %{name} <= %{evr}
 
 %if 0%{with_legacy_arch}
-Requires:              %{name}-%{legacy_package_arch} = %{evr}
+Requires:             %{name}-%{legacy_package_arch} = %{evr}
 %else
-Requires:              %{name}-%{package_arch} = %{evr}
+Requires:             %{name}-%{package_arch} = %{evr}
 %endif
 
 %global desc \
@@ -74,23 +75,23 @@ hardware devices.\
 %{desc}
 
 %package common
-Summary:               grub2 common layout
-Group:                 System Environment/Base
-BuildArch:             noarch
-Conflicts:             grubby < 8.40-13
+Summary:              grub2 common layout
+Group:                System Environment/Base
+BuildArch:            noarch
+Conflicts:            grubby < 8.40-13
 
 %description common
 This package provides some directories which are required by various grub2
 subpackages.
 
 %package tools
-Summary:               Support tools for GRUB.
-Group:                 System Environment/Base
-Obsoletes:             %{name}-tools < %{evr}
-Requires:              %{name}-common = %{epoch}:%{version}-%{release}
-Requires:              gettext os-prober which file
-Requires(pre):         dracut
-Requires(post):        dracut
+Summary:              Support tools for GRUB.
+Group:                System Environment/Base
+Obsoletes:            %{name}-tools < %{evr}
+Requires:             %{name}-common = %{epoch}:%{version}-%{release}
+Requires:             gettext os-prober which file
+Requires(pre):	dracut
+Requires(post):	dracut
 
 %description tools
 %{desc}
@@ -98,11 +99,11 @@ This subpackage provides tools for support of all platforms.
 
 %ifarch x86_64
 %package tools-efi
-Summary:               Support tools for GRUB.
-Group:                 System Environment/Base
-Requires:              gettext os-prober which file
-Requires:              %{name}-common = %{epoch}:%{version}-%{release}
-Obsoletes:             %{name}-tools < %{evr}
+Summary:              Support tools for GRUB.
+Group:                System Environment/Base
+Requires:             gettext os-prober which file
+Requires:             %{name}-common = %{epoch}:%{version}-%{release}
+Obsoletes:            %{name}-tools < %{evr}
 
 %description tools-efi
 %{desc}
@@ -110,23 +111,23 @@ This subpackage provides tools for support of EFI platforms.
 %endif
 
 %package tools-minimal
-Summary:               Support tools for GRUB.
-Group:                 System Environment/Base
-Requires:              gettext
-Requires:              %{name}-common = %{epoch}:%{version}-%{release}
-Obsoletes:             %{name}-tools < %{evr}
+Summary:              Support tools for GRUB.
+Group:                System Environment/Base
+Requires:             gettext
+Requires:             %{name}-common = %{epoch}:%{version}-%{release}
+Obsoletes:            %{name}-tools < %{evr}
 
 %description tools-minimal
 %{desc}
 This subpackage provides tools for support of all platforms.
 
 %package tools-extra
-Summary:               Support tools for GRUB.
-Group:                 System Environment/Base
-Requires:              gettext os-prober which file
-Requires:              %{name}-tools-minimal = %{epoch}:%{version}-%{release}
-Requires:              %{name}-common = %{epoch}:%{version}-%{release}
-Obsoletes:             %{name}-tools < %{evr}
+Summary:              Support tools for GRUB.
+Group:                System Environment/Base
+Requires:             gettext os-prober which file
+Requires:             %{name}-tools-minimal = %{epoch}:%{version}-%{release}
+Requires:             %{name}-common = %{epoch}:%{version}-%{release}
+Obsoletes:            %{name}-tools < %{evr}
 
 %description tools-extra
 %{desc}
@@ -148,7 +149,7 @@ This subpackage provides tools for support of all platforms.
 mkdir grub-%{grubefiarch}-%{tarversion}
 grep -A100000 '# stuff "make" creates' .gitignore > grub-%{grubefiarch}-%{tarversion}/.gitignore
 cp %{SOURCE4} grub-%{grubefiarch}-%{tarversion}/unifont.pcf.gz
-sed -e "s,@@VERSION@@,%{evr},g" %{SOURCE15} \
+sed -e "s,@@VERSION@@,%{evr},g" %{SOURCE17} \
 	> grub-%{grubefiarch}-%{tarversion}/sbat.csv
 git add grub-%{grubefiarch}-%{tarversion}
 %endif
@@ -168,10 +169,10 @@ git commit -m "After making subdirs"
 
 %build
 %if 0%{with_efi_arch}
-%{expand:%do_primary_efi_build %%{grubefiarch} %%{grubefiname} %%{grubeficdname} %%{_target_platform} %%{efi_target_cflags} %%{efi_host_cflags} %{SOURCE13} %{SOURCE14} rockylinuxbootsigningcert101test}
+%{expand:%do_primary_efi_build %%{grubefiarch} %%{grubefiname} %%{grubeficdname} %%{_target_platform} %%{efi_target_cflags} %%{efi_host_cflags} %{SOURCE90000} %{SOURCE90001} rockylinuxsecurebootcert101test}
 %endif
 %if 0%{with_alt_efi_arch}
-%{expand:%do_alt_efi_build %%{grubaltefiarch} %%{grubaltefiname} %%{grubalteficdname} %%{_alt_target_platform} %%{alt_efi_target_cflags} %%{alt_efi_host_cflags} %{SOURCE13} %{SOURCE14} rockylinuxbootsigningcert101test}
+%{expand:%do_alt_efi_build %%{grubaltefiarch} %%{grubaltefiname} %%{grubalteficdname} %%{_alt_target_platform} %%{alt_efi_target_cflags} %%{alt_efi_host_cflags} %{SOURCE90000} %{SOURCE90001} rockylinuxsecurebootcert101test}
 %endif
 %if 0%{with_legacy_arch}
 %{expand:%do_legacy_build %%{grublegacyarch}}
@@ -353,7 +354,7 @@ fi
 %dir %attr(0700,root,root) %{efi_esp_dir}
 %exclude %{efi_esp_dir}/*
 %license COPYING
-%ghost %config(noreplace) /boot/grub2/grubenv
+%ghost %config(noreplace) %verify(not size mode md5 mtime) /boot/grub2/grubenv
 %doc INSTALL
 %doc NEWS
 %doc README
@@ -502,16 +503,32 @@ fi
 %endif
 
 %changelog
-* Thu Apr 22 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-90
+* Tue May 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+- Porting to 8.4
+
+* Tue May 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+- Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
+
+* Tue May 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Cleaning up grup.macro extra signing certs
 
-* Thu Apr 22 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-90
+* Tue May 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Adding Rocky testing CA, CERT and sbat files
 
-* Thu Apr 22 2021 Rich Alloway <ralloway@perforce.com> - 2.02-90
+* Tue May 18 2021 Rich Alloway <ralloway@perforce.com> - 2.02-99
 - Apply Rocky Linux debranding changes
 
-* Thu Feb 25 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-90.el8_3.1
+* Thu Feb 25 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-99
+- Fix bug of grub2-install not checking for the SBAT option
+  Resolves: CVE-2020-14372
+  Resolves: CVE-2020-25632
+  Resolves: CVE-2020-25647
+  Resolves: CVE-2020-27749
+  Resolves: CVE-2020-27779
+  Resolves: CVE-2021-20225
+  Resolves: CVE-2021-20233
+
+* Thu Feb 25 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-98
 - Fix another batch of CVEs
   Resolves: CVE-2020-14372
   Resolves: CVE-2020-25632
@@ -520,6 +537,50 @@ fi
   Resolves: CVE-2020-27779
   Resolves: CVE-2021-20225
   Resolves: CVE-2021-20233
+
+* Tue Feb 23 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-97
+- Fix keylayouts module listed twice in GRUB_MODULES variable
+  Related: rhbz#1897587
+
+* Tue Feb 23 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-96
+- Fix "Add 'at_keyboard_fallback_set' var to force the set manually"
+  Related: rhbz#1897587
+- Fix a boot failure due patch "ieee1275: claim up to 256MB memory"
+  Resolves: rhbz#1929111
+
+* Tue Jan 26 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-95
+- Add appended signatures support for ppc64le LPAR Secure Boot (daxtens)
+  Resolves: rhbz#1853410
+
+* Wed Jan 20 2021 Renaud Métrich <rmetrich@redhat.com> - 2.02-94
+- Add 'at_keyboard_fallback_set' var to force the set manually
+- Related: rhbz#1897587
+
+* Mon Dec 14 2020 Javier Martinez Canillas <javierm@redhat.com> - 2.02-93
+- add keylayouts and at_keyboard modules to UEFI Grub2 (rmetrich)
+  Related: rhbz#1897587
+- at_keyboard: use set 1 when keyboard is in Translate mode (rmetrich)
+  Resolves: rhbz#1897587
+- add GRUB enhanced debugging features (rmetrich)
+  Resolves: rhbz#1776249
+- ieee1275: Avoiding many unecessary open/close (diegodo)
+  Resolves: rhbz#1862632
+- ieee1275: device mapper and fibre channel discovery support (diegodo)
+  Resolves: rhbz#1873724
+
+* Mon Nov 23 2020 Jan Hlavac <jhlavac@redhat.com> - 2.02-92
+- grub2-install: disable support for EFI platforms
+  Resolves: rhbz#1737444
+- Include a few more modules to EFI build needed for LUKS support (javierm)
+  Related: rhbz#1873725
+
+* Mon Nov 16 2020 Javier Martinez Canillas <javierm@redhat.com> - 2.02-91
+- Fix tps-rpmtest failing due /boot/grub2/grubenv attributes mismatch
+  Resolves: rhbz#1813959
+- Include in EFI build the modules needed for LUKS support
+  Resolves: rhbz#1873725
+- Fix keyboards that report IBM PC AT scan codes
+  Resolves: rhbz#1897587
 
 * Mon Aug 31 2020 Javier Martinez Canillas <javierm@redhat.com> - 2.02-90
 - Roll over TFTP block counter to prevent timeouts with data packets
