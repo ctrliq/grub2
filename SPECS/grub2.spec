@@ -24,7 +24,6 @@ Source6:              gitignore
 Source8:              strtoull_test.c
 Source9:              20-grub.install
 Source12:             99-grub-mkconfig.install
-Source16:             redhatsecureboot502.cer
 Source17:             sbat.csv.in
 
 Source90000:          rockylinuxsecurebootca101test.der
@@ -503,19 +502,19 @@ fi
 %endif
 
 %changelog
-* Tue May 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Wed May 19 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Porting to 8.4
 
-* Tue May 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Wed May 19 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
 
-* Tue May 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Wed May 19 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Cleaning up grup.macro extra signing certs
 
-* Tue May 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Wed May 19 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Adding Rocky testing CA, CERT and sbat files
 
-* Tue May 18 2021 Rich Alloway <ralloway@perforce.com> - 2.02-99
+* Wed May 19 2021 Rich Alloway <ralloway@perforce.com> - 2.02-99
 - Apply Rocky Linux debranding changes
 
 * Thu Feb 25 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-99
