@@ -502,19 +502,22 @@ fi
 %endif
 
 %changelog
-* Thu May 27 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+- Adding prod cert
+
+* Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Porting to 8.4
 
-* Thu May 27 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
 
-* Thu May 27 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Cleaning up grup.macro extra signing certs
 
-* Thu May 27 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Adding Rocky testing CA, CERT and sbat files
 
-* Thu May 27 2021 Rich Alloway <ralloway@perforce.com> - 2.02-99
+* Sun Jul 18 2021 Rich Alloway <ralloway@perforce.com> - 2.02-99
 - Apply Rocky Linux debranding changes
 
 * Thu Feb 25 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-99
