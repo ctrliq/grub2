@@ -503,7 +503,7 @@ fi
 
 %changelog
 * Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
-- Adding prod cert
+- Adding prod certs
 
 * Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
 - Porting to 8.4
