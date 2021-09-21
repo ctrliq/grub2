@@ -7,7 +7,7 @@
 Name:                 grub2
 Epoch:                1
 Version:              2.02
-Release:              99%{?dist}
+Release:              99%{?dist}.1.1
 Summary:              Bootloader with support for Linux, Multiboot and more
 Group:                System Environment/Base
 License:              GPLv3+
@@ -502,23 +502,30 @@ fi
 %endif
 
 %changelog
-* Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
-- Adding prod certs
+* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
+- Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194 and adding .1 to release
 
-* Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
+- Adding prod cert
+
+* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
 - Porting to 8.4
 
-* Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
 - Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
 
-* Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
 - Cleaning up grup.macro extra signing certs
 
-* Sun Jul 18 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99
+* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
 - Adding Rocky testing CA, CERT and sbat files
 
-* Sun Jul 18 2021 Rich Alloway <ralloway@perforce.com> - 2.02-99
+* Tue Sep 21 2021 Rich Alloway <ralloway@perforce.com> - 2.02-99.1
 - Apply Rocky Linux debranding changes
+
+* Mon May 17 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-99.el8_4.1
+- Fix boot failures in ppc64le caused by storage race condition (diegodo)
+  Resolves: rhbz#1961265
 
 * Thu Feb 25 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-99
 - Fix bug of grub2-install not checking for the SBAT option
