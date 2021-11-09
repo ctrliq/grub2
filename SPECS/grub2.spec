@@ -7,7 +7,7 @@
 Name:                 grub2
 Epoch:                1
 Version:              2.02
-Release:              99%{?dist}.1.1
+Release:              106%{?dist}
 Summary:              Bootloader with support for Linux, Multiboot and more
 Group:                System Environment/Base
 License:              GPLv3+
@@ -24,12 +24,28 @@ Source6:              gitignore
 Source8:              strtoull_test.c
 Source9:              20-grub.install
 Source12:             99-grub-mkconfig.install
-Source17:             sbat.csv.in
+Source19:             sbat.csv.in
 
 Source90000:          rocky-root-ca.der
 Source90001:          rocky-signing.der
 
+
 %include %{SOURCE1}
+
+%if 0%{with_efi_arch}
+%define old_sb_ca	%{SOURCE13}
+%define old_sb_cer	%{SOURCE14}
+%define old_sb_key	redhatsecureboot301
+%define sb_ca		%{SOURCE15}
+%define sb_cer		%{SOURCE16}
+%define sb_key		redhatsecureboot502
+%endif
+
+%ifarch ppc64le
+%define old_sb_cer	%{SOURCE17}
+%define sb_cer		%{SOURCE18}
+%define sb_key		redhatsecureboot602
+%endif
 
 # generate with do-rebase
 %include %{SOURCE2}
@@ -148,7 +164,7 @@ This subpackage provides tools for support of all platforms.
 mkdir grub-%{grubefiarch}-%{tarversion}
 grep -A100000 '# stuff "make" creates' .gitignore > grub-%{grubefiarch}-%{tarversion}/.gitignore
 cp %{SOURCE4} grub-%{grubefiarch}-%{tarversion}/unifont.pcf.gz
-sed -e "s,@@VERSION@@,%{evr},g" %{SOURCE17} \
+sed -e "s,@@VERSION@@,%{evr},g" %{SOURCE19} \
 	> grub-%{grubefiarch}-%{tarversion}/sbat.csv
 git add grub-%{grubefiarch}-%{tarversion}
 %endif
@@ -175,6 +191,9 @@ git commit -m "After making subdirs"
 %endif
 %if 0%{with_legacy_arch}
 %{expand:%do_legacy_build %%{grublegacyarch}}
+%endif
+%ifarch ppc64le
+%{expand:%do_ieee1275_build_images %%{grublegacyarch} %{grubelfname} %{old_sb_cer} %{sb_cer} %{sb_key}}
 %endif
 makeinfo --info --no-split -I docs -o docs/grub-dev.info \
 	docs/grub-dev.texi
@@ -502,30 +521,41 @@ fi
 %endif
 
 %changelog
-* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
-- Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194 and adding .1 to release
-
-* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
+* Tue Nov 09 2021 Release Engineering <releng@rockylinux.org> - 2.02-106
+- Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Adding prod cert
-
-* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
-- Porting to 8.4
-
-* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
+- Porting to 8.5
 - Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
-
-* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
 - Cleaning up grup.macro extra signing certs
-
-* Tue Sep 21 2021 Sherif Nagy <sherif@rockylinux.org> - 2.02-99.1
 - Adding Rocky testing CA, CERT and sbat files
 
-* Tue Sep 21 2021 Rich Alloway <ralloway@perforce.com> - 2.02-99.1
-- Apply Rocky Linux debranding changes
+* Thu Aug 19 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-106
+- Fix device discoverability on PowerVM when the prefix is not set (dja)
+  Related: rhbz#1899864
 
-* Mon May 17 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-99.el8_4.1
+* Thu Jul 22 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-105
+- Discover the device to read the config from as a fallback
+  Related: rhbz#1899864
+
+* Mon Jun 21 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-104
+- 20-grub-install: Create a symvers.gz symbolic link
+  Resolves: rhbz#1919125
+
+* Mon May 17 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-103
 - Fix boot failures in ppc64le caused by storage race condition (diegodo)
-  Resolves: rhbz#1961265
+  Resolves: rhbz#1942152
+
+* Tue May 11 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-102
+- Build and sign powerpc-ieee1275 images
+  Related: rhbz#1899864
+
+* Fri Apr 23 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-101
+- Find and claim more memory for ieee1275 (dja)
+  Related: rhbz#1853410
+
+* Fri Apr 23 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-100
+- Sync with the latest content of the rhel-8.4.0 branch
+  Resolves: rhbz#1952840
 
 * Thu Feb 25 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-99
 - Fix bug of grub2-install not checking for the SBAT option
@@ -549,13 +579,10 @@ fi
 
 * Tue Feb 23 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-97
 - Fix keylayouts module listed twice in GRUB_MODULES variable
-  Related: rhbz#1897587
 
 * Tue Feb 23 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-96
 - Fix "Add 'at_keyboard_fallback_set' var to force the set manually"
-  Related: rhbz#1897587
 - Fix a boot failure due patch "ieee1275: claim up to 256MB memory"
-  Resolves: rhbz#1929111
 
 * Tue Jan 26 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-95
 - Add appended signatures support for ppc64le LPAR Secure Boot (daxtens)
