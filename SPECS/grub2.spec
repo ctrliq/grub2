@@ -44,9 +44,9 @@ Source90001:          rocky-signing.der
 %endif
 
 %ifarch ppc64le
-%define old_sb_cer	%{SOURCE17}
-%define sb_cer		%{SOURCE18}
-%define sb_key		redhatsecureboot602
+%define old_sb_cer	%{SOURCE90000}
+%define sb_cer		%{SOURCE90001}
+%define sb_key		rockylinuxsecurebootkey
 %endif
 
 # generate with do-rebase
