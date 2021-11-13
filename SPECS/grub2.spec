@@ -521,7 +521,7 @@ fi
 %endif
 
 %changelog
-* Tue Nov 09 2021 Release Engineering <releng@rockylinux.org> - 2.02-106
+* Sat Nov 13 2021 Release Engineering <releng@rockylinux.org> - 2.02-106
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Adding prod cert
