@@ -11,27 +11,28 @@
 
 %global gnulibversion fixes
 
-Name:		grub2
-Epoch:		1
-Version:	2.06
-Release:	23%{?dist}
-Summary:	Bootloader with support for Linux, Multiboot and more
-License:	GPLv3+
-URL:		http://www.gnu.org/software/grub/
-Obsoletes:	grub < 1:0.98
-Source0:	https://ftp.gnu.org/gnu/grub/grub-%{tarversion}.tar.xz
-Source1:	grub.macros
-Source2:	gnulib-%{gnulibversion}.tar.gz
-Source3:	99-grub-mkconfig.install
-Source4:	http://unifoundry.com/pub/unifont/unifont-13.0.06/font-builds/unifont-13.0.06.pcf.gz
-Source5:	theme.tar.bz2
-Source6:	gitignore
-Source7:	bootstrap
-Source8:	bootstrap.conf
-Source9:	strtoull_test.c
-Source10:	20-grub.install
-Source11:	grub.patches
-Source12:	sbat.csv.in
+Name:                 grub2
+Epoch:                1
+Version:              2.06
+Release:              27%{?dist}
+Summary:              Bootloader with support for Linux, Multiboot and more
+License:              GPLv3+
+URL:                  http://www.gnu.org/software/grub/
+Obsoletes:            grub < 1:0.98
+Source0:              https://ftp.gnu.org/gnu/grub/grub-%{tarversion}.tar.xz
+Source1:              grub.macros
+Source2:              gnulib-%{gnulibversion}.tar.gz
+Source3:              99-grub-mkconfig.install
+Source4:              http://unifoundry.com/pub/unifont/unifont-13.0.06/font-builds/unifont-13.0.06.pcf.gz
+Source5:              theme.tar.bz2
+Source6:              gitignore
+Source7:              bootstrap
+Source8:              bootstrap.conf
+Source9:              strtoull_test.c
+Source10:             20-grub.install
+Source11:             grub.patches
+Source12:             sbat.csv.in
+
 
 %include %{SOURCE1}
 
@@ -42,48 +43,48 @@ Source12:	sbat.csv.in
 
 %if 0%{?centos}
 %ifarch x86_64 aarch64 ppc64le
-%define sb_key		centossecureboot202
+%define sb_key		rockylinuxsecurebootkey
 %endif
 %else
 %ifarch x86_64 aarch64
-%define sb_key		redhatsecureboot502
+%define sb_key		rockylinuxsecurebootkey
 %endif
 %ifarch ppc64le
-%define sb_key		redhatsecureboot602
+%define sb_key		rockylinuxsecurebootkey
 %endif
 %endif
 
 
-BuildRequires:	gcc efi-srpm-macros
-BuildRequires:	flex bison binutils python3
-BuildRequires:	ncurses-devel xz-devel bzip2-devel
-BuildRequires:	freetype-devel libusb-devel
-BuildRequires:	fuse-devel
-BuildRequires:	rpm-devel rpm-libs
-BuildRequires:	autoconf automake device-mapper-devel
-BuildRequires:	freetype-devel gettext-devel git
-BuildRequires:	texinfo
-BuildRequires:	dejavu-sans-fonts
-BuildRequires:	help2man
+BuildRequires:        gcc efi-srpm-macros
+BuildRequires:        flex bison binutils python3
+BuildRequires:        ncurses-devel xz-devel bzip2-devel
+BuildRequires:        freetype-devel libusb-devel
+BuildRequires:        fuse-devel
+BuildRequires:        rpm-devel rpm-libs
+BuildRequires:        autoconf automake device-mapper-devel
+BuildRequires:        freetype-devel gettext-devel git
+BuildRequires:        texinfo
+BuildRequires:        dejavu-sans-fonts
+BuildRequires:        help2man
 # For %%_userunitdir macro
-BuildRequires:	systemd
+BuildRequires:        systemd
 %ifarch %{efi_arch}
-BuildRequires:	pesign >= 0.99-8
+BuildRequires:        pesign >= 0.99-8
 %endif
 %ifarch aarch64 ppc64le x86_64
-BuildRequires:	system-sb-certs
+BuildRequires:        system-sb-certs
 %endif
 %if %{?_with_ccache: 1}%{?!_with_ccache: 0}
-BuildRequires:	ccache
+BuildRequires:        ccache
 %endif
 
-ExcludeArch:	s390 s390x
-Obsoletes:	%{name} <= %{evr}
+ExcludeArch:          s390 s390x
+Obsoletes:            %{name} <= %{evr}
 
 %if 0%{with_legacy_arch}
-Requires:	%{name}-%{legacy_package_arch} = %{evr}
+Requires:             %{name}-%{legacy_package_arch} = %{evr}
 %else
-Requires:	%{name}-%{package_arch} = %{evr}
+Requires:             %{name}-%{package_arch} = %{evr}
 %endif
 
 %global desc \
@@ -100,9 +101,9 @@ hardware devices.\
 %{desc}
 
 %package common
-Summary:	grub2 common layout
-BuildArch:	noarch
-Conflicts:	grubby < 8.40-18
+Summary:              grub2 common layout
+BuildArch:            noarch
+Conflicts:            grubby < 8.40-18
 Requires(post): util-linux
 
 %description common
@@ -110,10 +111,10 @@ This package provides some directories which are required by various grub2
 subpackages.
 
 %package tools
-Summary:	Support tools for GRUB.
-Obsoletes:	%{name}-tools < %{evr}
-Requires:	%{name}-common = %{epoch}:%{version}-%{release}
-Requires:	gettext os-prober which file
+Summary:              Support tools for GRUB.
+Obsoletes:            %{name}-tools < %{evr}
+Requires:             %{name}-common = %{epoch}:%{version}-%{release}
+Requires:             gettext os-prober which file
 Requires(pre):	dracut
 Requires(post):	dracut
 
@@ -123,10 +124,10 @@ This subpackage provides tools for support of all platforms.
 
 %ifarch x86_64
 %package tools-efi
-Summary:	Support tools for GRUB.
-Requires:	gettext os-prober which file
-Requires:	%{name}-common = %{epoch}:%{version}-%{release}
-Obsoletes:	%{name}-tools < %{evr}
+Summary:              Support tools for GRUB.
+Requires:             gettext os-prober which file
+Requires:             %{name}-common = %{epoch}:%{version}-%{release}
+Obsoletes:            %{name}-tools < %{evr}
 
 %description tools-efi
 %{desc}
@@ -134,21 +135,21 @@ This subpackage provides tools for support of EFI platforms.
 %endif
 
 %package tools-minimal
-Summary:	Support tools for GRUB.
-Requires:	gettext
-Requires:	%{name}-common = %{epoch}:%{version}-%{release}
-Obsoletes:	%{name}-tools < %{evr}
+Summary:              Support tools for GRUB.
+Requires:             gettext
+Requires:             %{name}-common = %{epoch}:%{version}-%{release}
+Obsoletes:            %{name}-tools < %{evr}
 
 %description tools-minimal
 %{desc}
 This subpackage provides tools for support of all platforms.
 
 %package tools-extra
-Summary:	Support tools for GRUB.
-Requires:	gettext os-prober which file
-Requires:	%{name}-tools-minimal = %{epoch}:%{version}-%{release}
-Requires:	%{name}-common = %{epoch}:%{version}-%{release}
-Obsoletes:	%{name}-tools < %{evr}
+Summary:              Support tools for GRUB.
+Requires:             gettext os-prober which file
+Requires:             %{name}-tools-minimal = %{epoch}:%{version}-%{release}
+Requires:             %{name}-common = %{epoch}:%{version}-%{release}
+Obsoletes:            %{name}-tools < %{evr}
 
 %description tools-extra
 %{desc}
@@ -163,16 +164,16 @@ This subpackage provides tools for support of all platforms.
 
 %if 0%{with_emu_arch}
 %package emu
-Summary:	GRUB user-space emulation.
-Requires:	%{name}-tools-minimal = %{epoch}:%{version}-%{release}
+Summary:              GRUB user-space emulation.
+Requires:             %{name}-tools-minimal = %{epoch}:%{version}-%{release}
 
 %description emu
 %{desc}
 This subpackage provides the GRUB user-space emulation support of all platforms.
 
 %package emu-modules
-Summary:	GRUB user-space emulation modules.
-Requires:	%{name}-tools-minimal = %{epoch}:%{version}-%{release}
+Summary:              GRUB user-space emulation modules.
+Requires:             %{name}-tools-minimal = %{epoch}:%{version}-%{release}
 
 %description emu-modules
 %{desc}
@@ -530,6 +531,32 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
+* Thu May 05 2022 Release Engineering <releng@rockylinux.org> - 2.06-27
+- Removing redhat old cert sources entries (Sherif Nagy)
+- Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
+- Adding prod cert
+- Porting to 8.5
+- Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
+- Cleaning up grup.macro extra signing certs
+- Adding Rocky testing CA, CERT and sbat files
+
+* Wed Mar 09 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-27
+- Fix initialization on efidisk patch
+- Resolves: #2060948
+
+* Tue Mar 08 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-26
+- Re-run signing with updated redhat-release
+- Resolves: #1873860
+
+* Mon Feb 28 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-25
+- Enable connectefi module
+- Resolves: #2049219
+
+* Thu Feb 24 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-24
+- Add efidisk/connectefi patches
+- Resolves: #2049219
+- Resolves: #2049220
+
 * Fri Feb 18 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-23
 - Re-arm GRUB_ENABLE_BLSCFG=false
 - Resolves: #2018331
