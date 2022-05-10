@@ -531,7 +531,7 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
-* Thu May 05 2022 Release Engineering <releng@rockylinux.org> - 2.06-27
+* Tue May 10 2022 Release Engineering <releng@rockylinux.org> - 2.06-27
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Adding prod cert
