@@ -7,7 +7,7 @@
 Name:                 grub2
 Epoch:                1
 Version:              2.02
-Release:              123%{?dist}.8.rocky.0.1
+Release:              123%{?dist}.8.rocky.0.2
 Summary:              Bootloader with support for Linux, Multiboot and more
 Group:                System Environment/Base
 License:              GPLv3+
@@ -508,7 +508,7 @@ fi
 %endif
 
 %changelog
-* Fri Aug 19 2022 Release Engineering <releng@rockylinux.org> - 2.02-123.rocky.0.1
+* Fri Aug 19 2022 Release Engineering <releng@rockylinux.org> - 2.02-123.rocky.0.2
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Adding prod cert
