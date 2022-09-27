@@ -14,7 +14,7 @@
 Name:                 grub2
 Epoch:                1
 Version:              2.06
-Release:              27%{?dist}
+Release:              38%{?dist}.rocky.0.1
 Summary:              Bootloader with support for Linux, Multiboot and more
 License:              GPLv3+
 URL:                  http://www.gnu.org/software/grub/
@@ -531,7 +531,7 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
-* Tue May 17 2022 Release Engineering <releng@rockylinux.org> - 2.06-27
+* Tue Sep 27 2022 Release Engineering <releng@rockylinux.org> - 2.06-38.rocky.0.1
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Adding prod cert
@@ -540,13 +540,39 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 - Cleaning up grup.macro extra signing certs
 - Adding Rocky testing CA, CERT and sbat files
 
+* Tue Jun 28 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-38
+- Bless the TPM module on ppc64le
+- Resolves: #2051314
+
+* Fri Jun 03 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-37
+- CVE fixes for 2022-06-07
+- CVE-2022-28736 CVE-2022-28735 CVE-2022-28734 CVE-2022-28733
+- CVE-2021-3697 CVE-2021-3696 CVE-2021-3695
+- Resolves: #2070688
+
+* Tue May 17 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-32
+- ppc64le: make ofdisk_retries optional
+- Resolves: #2070725
+
+* Wed May 04 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-30
+- ppc64le: CAS improvements, prefix detection, and vTPM support
+- Resolves: #2068281
+- Resolves: #2051314
+- Resolves: #2076798
+
+* Wed May 04 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-29
+- Fix rpm verification report on grub.cfg permissions
+- Resolves: #2076322
+
+* Wed May 04 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-28
+- First 9.1 build; no changes from 9.0
+- Resolves: #2062874
+
 * Wed Mar 09 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-27
 - Fix initialization on efidisk patch
-- Resolves: #2060948
 
 * Tue Mar 08 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-26
 - Re-run signing with updated redhat-release
-- Resolves: #1873860
 
 * Mon Feb 28 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-25
 - Enable connectefi module
