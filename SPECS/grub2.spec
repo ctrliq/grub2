@@ -508,7 +508,7 @@ fi
 %endif
 
 %changelog
-* Fri Aug 19 2022 Release Engineering <releng@rockylinux.org> - 2.02-123.rocky.0.2
+* Sun Oct 02 2022 Release Engineering <releng@rockylinux.org> - 2.02-123.rocky.0.2
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Adding prod cert
