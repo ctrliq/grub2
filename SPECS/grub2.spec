@@ -9,12 +9,14 @@
 %undefine _missing_build_ids_terminate_build
 %global _configure_gnuconfig_hack 0
 
-%global gnulibversion fixes
+# It's a commit from their gnulib's development tree.  They don't do releases,
+# and it is *awful* to update this.
+%global gnulibversion 9f48fb992a3d7e96610c4ce8be969cff2d61a01b
 
 Name:                 grub2
 Epoch:                1
 Version:              2.06
-Release:              38%{?dist}.rocky.0.1
+Release:              61%{?dist}.rocky.0.1
 Summary:              Bootloader with support for Linux, Multiboot and more
 License:              GPLv3+
 URL:                  http://www.gnu.org/software/grub/
@@ -42,6 +44,7 @@ Source12:             sbat.csv.in
 %endif
 
 %if 0%{?centos}
+
 %ifarch x86_64 aarch64 ppc64le
 %define sb_key		rockylinuxsecurebootkey
 %endif
@@ -52,6 +55,7 @@ Source12:             sbat.csv.in
 %ifarch ppc64le
 %define sb_key		rockylinuxsecurebootkey
 %endif
+
 %endif
 
 
@@ -430,7 +434,6 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %{_datarootdir}/bash-completion/completions/grub
 %{_sbindir}/%{name}-mkconfig
 %{_sbindir}/%{name}-switch-to-blscfg
-%{_sbindir}/%{name}-rpm-sort
 %{_sbindir}/%{name}-reboot
 %{_bindir}/%{name}-file
 %{_bindir}/%{name}-menulst2cfg
@@ -531,14 +534,98 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
-* Thu Oct 20 2022 Release Engineering <releng@rockylinux.org> - 2.06-38.rocky.0.1
+* Thu Apr 27 2023 Release Engineering <releng@rockylinux.org> - 2.06-61.rocky.0.1
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Adding prod cert
-- Porting to 8.5
+- Porting to 9.2
 - Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
 - Cleaning up grup.macro extra signing certs
 - Adding Rocky testing CA, CERT and sbat files
+
+* Mon Feb 20 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-61
+- ppc64le sysfs and mm update
+- Resolves: #2026579
+
+* Wed Feb 15 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-60
+- Sync patches with Fedora
+- Resolves: #2007427
+
+* Wed Feb 08 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-59
+- ppc64le: sync cas/tpm patchset with upstream
+- Resolves: #2143420
+
+* Mon Feb 06 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-58
+- ppc64le: cas5, take 3
+- Resolves: #2153071
+
+* Wed Feb 01 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-57
+- Pull in allocator fixes from upstream
+- Resolves: #2156419
+
+* Tue Jan 31 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-56
+- ppc64le: disable mdraid < 1.1
+- Resolves: #2143420
+
+* Fri Jan 27 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-55
+- Fix grub-probe isuses in previous commit
+- Resolves: #2143420
+
+* Fri Jan 27 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-54
+- ppc64le: update signed media fixes
+- Resolves: #2143420
+
+* Fri Jan 13 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-53
+- ppc64le: fix issues using core.elf on boot media
+- Resolves: #2143420
+
+* Wed Dec 14 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-52
+- ppc64le: fix lpar cas5
+- Resolves: #2153071
+
+* Mon Nov 21 2022 Robbie Harwood <rharwood@redhat.com> - 1:2.06-51
+- Bless the ofnet module down in ppc64le
+- Resolves: #2143420
+
+* Thu Nov 03 2022 Robbie Harwood <rharwood@redhat.com> - 1:2.06-50
+- Font CVE fixes
+- Resolves: CVE-2022-2601
+
+* Fri Oct 28 2022 Robbie Harwood <rharwood@redhat.com> - 1:2.06-48
+- TDX measurement to RTMR
+- Resolves: #1981487
+
+* Wed Oct 12 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-47
+- x86-efi: Fix an incorrect array size in kernel allocation
+- Resolves: #2031289
+
+* Thu Aug 25 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-46
+- Sync /etc/kernel/cmdline generation with 2.06-52.fc38
+- Resolves: #1969362
+
+* Thu Aug 25 2022 Robbie Harowod <rharwood@redhat.com> - 2.06-45
+- ieee1275: implement vec5 for cas negotiation
+- Resolves: #2121192
+
+* Mon Aug 15 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-44
+- Skip rpm mtime verification on likely-vfat filesystems
+- Resolves: #2047979
+
+* Thu Aug 11 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-43
+- Generate BLS snippets during mkconfig
+- Resolves: #1969362
+
+* Tue Aug 02 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-42
+- Rest of kernel allocator fixups
+- Resolves: #2108456
+
+* Tue Aug 02 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-41
+- Kernel allocator fixups
+- Resolves: #2108456
+
+* Mon Jul 18 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-40
+- Rebuild against new ppc64le key
+- Resolves: #2074761
 
 * Tue Jun 28 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-38
 - Bless the TPM module on ppc64le
