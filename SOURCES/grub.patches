@@ -320,3 +320,9 @@ Patch0319: 0319-osdep-linux-hostdisk-Modify-sector-by-sysfs-as-disk-.patch
 Patch0320: 0320-mm-Adjust-new-region-size-to-take-management-overhea.patch
 Patch0321: 0321-mm-Preallocate-some-space-when-adding-new-regions.patch
 Patch0322: 0322-mm-Avoid-complex-heap-growth-math-in-hot-path.patch
+Patch0323: 0323-util-Enable-default-kernel-for-updates.patch
+Patch0324: 0324-kern-ieee1275-init-Convert-plain-numbers-to-constant.patch
+Patch0325: 0325-kern-ieee1275-init-Extended-support-in-Vec5.patch
+Patch0326: 0326-efi-http-change-uint32_t-to-uintn_t.patch
+Patch0327: 0327-grub-mkconfig-dont-overwrite-BLS-cmdline-if-BLSCFG.patch
+Patch0328: 0328-grub2-mkconfig-Pass-all-boot-params-when-used-by-ana.patch

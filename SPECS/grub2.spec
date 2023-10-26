@@ -16,7 +16,7 @@
 Name:                 grub2
 Epoch:                1
 Version:              2.06
-Release:              61%{?dist}.rocky.0.1
+Release:              70%{?dist}.1.rocky.0.2
 Summary:              Bootloader with support for Linux, Multiboot and more
 License:              GPLv3+
 URL:                  http://www.gnu.org/software/grub/
@@ -534,7 +534,7 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
-* Thu Apr 27 2023 Release Engineering <releng@rockylinux.org> - 2.06-61.rocky.0.1
+* Thu Oct 26 2023 Release Engineering <releng@rockylinux.org> - 2.06-70.rocky.0.2
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Adding prod cert
@@ -542,6 +542,58 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 - Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
 - Cleaning up grup.macro extra signing certs
 - Adding Rocky testing CA, CERT and sbat files
+- Use DER for ppc64le builds from rocky-sb-certs (Louis Abel)
+
+* Thu Sep 7 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-70.el9_3.1
+- Bump spec release version
+- Related: #2203203
+- Related: #2212320
+- Related: #2221543
+
+* Tue Aug 29 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-70
+- grub2-mkconfig: Pass all boot params when used by anaconda
+- Resolves: #2203203
+- Resolves: #2212320
+- Resolves: #2221543
+
+* Thu Aug 24 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-69
+- grub2-mkconfig: dont overwrite BLS cmdline if BLSCFG is true
+- This is an updated version of the 2.06-67 patch
+- Resolves: #2203203
+- Resolves: #2212320
+- Resolves: #2221543
+
+* Wed Aug 2 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-68
+- Revert previous patch as it breaks install
+- Related: #2203203
+- Related: #2212320
+- Related: #2221543
+
+* Mon Jul 24 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-67
+- grub2-mkconfig: dont overwrite BLS cmdline if BLSCFG is true
+- Resolves: #2203203
+- Resolves: #2212320
+- Resolves: #2221543
+
+* Thu Jul 20 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-66
+- build with baseline ISA flags
+- Resolves: #2215860
+
+* Wed Jun 07 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-65
+- efi/http: change uint32_t to uintn_t
+- Resolves: #2207851
+
+* Fri May 26 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-64
+- kern/ieee1275/init: sync vec5 patchset with upstream
+- Resolves: #2183939
+
+* Wed May 24 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-63
+- util: Enable default kernel for updates
+- Resolves: #2184069
+
+* Tue May 23 2023 Javier Martinez Canillas <javierm@redhat.com> - 2.06-62
+- 20-grub-install: Explicitly check '+debug' suffix for debug kernels
+- Resolves: #2148351
 
 * Mon Feb 20 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-61
 - ppc64le sysfs and mm update
