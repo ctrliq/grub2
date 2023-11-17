@@ -24,8 +24,12 @@ Source6:              gitignore
 Source8:              strtoull_test.c
 Source9:              20-grub.install
 Source12:             99-grub-mkconfig.install
-Source14:             rockybootsigningcert.cer
-Source16:             rockybootsigningcert.cer
+#Source13:	redhatsecurebootca3.cer
+#Source14:	rockybootsigningcert.cer
+#Source15:	redhatsecurebootca5.cer
+#Source16:	rockybootsigningcert.cer
+#Source17:	redhatsecureboot601.cer
+#Source18:	redhatsecureboot701.cer
 Source19:             sbat.csv.in
 BuildRequires: system-sb-certs
 
