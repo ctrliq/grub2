@@ -27,7 +27,7 @@ Source12:             99-grub-mkconfig.install
 Source14:             rockybootsigningcert.cer
 Source16:             rockybootsigningcert.cer
 Source19:             sbat.csv.in
-BuildRequires: rocky-sb-certs
+BuildRequires: system-sb-certs
 
 
 %include %{SOURCE1}
@@ -508,7 +508,7 @@ fi
 %endif
 
 %changelog
-* Wed Nov 15 2023 Release Engineering <releng@rockylinux.org> - 2.02-150.rocky.0.1
+* Fri Nov 17 2023 Release Engineering <releng@rockylinux.org> - 2.02-150.rocky.0.1
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Porting to 8.9
