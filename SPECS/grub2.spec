@@ -16,7 +16,7 @@
 Name: grub2
 Epoch: 1
 Version: 2.06
-Release: 70%{?dist}.1.rocky.0.2
+Release: 77%{?dist}
 Summary: Bootloader with support for Linux, Multiboot and more
 License: GPLv3+
 URL: http://www.gnu.org/software/grub/
@@ -191,7 +191,7 @@ mkdir grub-%{grubefiarch}-%{tarversion}
 grep -A100000 '# stuff "make" creates' .gitignore > grub-%{grubefiarch}-%{tarversion}/.gitignore
 cp %{SOURCE4} grub-%{grubefiarch}-%{tarversion}/unifont.pcf.gz
 sed -e "s,@@VERSION@@,%{version},g" -e "s,@@VERSION_RELEASE@@,%{version}-%{release},g" \
-    -e '/Red Hat Enterprise Linux/ s,\.rocky\.[0-9]\.[0-9],,g' %{SOURCE12} > grub-%{grubefiarch}-%{tarversion}/sbat.csv
+    -e '/,Red Hat,/ s,\.rocky\.[0-9]\.[0-9],,g' %{SOURCE12} > grub-%{grubefiarch}-%{tarversion}/sbat.csv
 git add grub-%{grubefiarch}-%{tarversion}
 %endif
 %if 0%{with_legacy_arch}
@@ -350,7 +350,7 @@ BOOT_UUID=$(%{name}-probe --target=fs_uuid ${GRUB_HOME})
 GRUB_DIR=$(%{name}-mkrelpath ${GRUB_HOME})
 
 cat << EOF > ${EFI_HOME}/grub.cfg.stb
-search --no-floppy --fs-uuid --set=dev ${BOOT_UUID}
+search --no-floppy --root-dev-only --fs-uuid --set=dev ${BOOT_UUID}
 set prefix=(\$dev)${GRUB_DIR}
 export \$prefix
 configfile \$prefix/grub.cfg
@@ -534,27 +534,50 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
-* Tue Oct 31 2023 Release Engineering <releng@rockylinux.org> - 2.06-70.rocky.0.2
+* Tue Apr 09 2024 Release Engineering <releng@rockylinux.org> - 2.06-77
 - Removing redhat old cert sources entries (Sherif Nagy)
-- Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
+- Preserving rhel9 sbat entry based on shim-review feedback ticket no. 194
 - Adding prod cert
-- Porting to 9.3
-- Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
+- Porting to 9.4
 - Cleaning up grup.macro extra signing certs
 - Adding Rocky testing CA, CERT and sbat files
 - Use DER for ppc64le builds from rocky-sb-certs (Louis Abel)
 
-* Thu Sep 7 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-70.el9_3.1
-- Bump spec release version
-- Related: #2203203
-- Related: #2212320
-- Related: #2221543
+* Thu Feb 22 2024 Nicolas Frayer <nfrayer@redhat.com> - 2.06-77
+- kern/dl: grub_dl_set_mem_attrs()/grub_dl_load_segments() fixes
+- Resolves: #RHEL-26322
+
+* Tue Feb 20 2024 Nicolas Frayer <nfrayer@redhat.com> - 2.06-76
+- fs/ntfs: OOB write fix
+- (CVE-2023-4692)
+- Resolves: #RHEL-11567
+
+* Wed Feb 7 2024 Nicolas Frayer <nfrayer@redhat.com> - 2.06-75
+- grub-set-bootflag: Fix for CVE-2024-1048
+- (CVE-2024-1048)
+- Resolves: #RHEL-20747
+
+* Mon Feb 5 2024 Nicolas Frayer <nfrayer@redhat.com> - 2.06-74
+- Don't run 20-grub.install for UKIs
+- Resolves: #RHEL-21368
+
+* Thu Jan 4 2024 Nicolas Frayer <nfrayer@redhat.com> - 2.06-73
+- search command: add flag to only search root dev
+- Resolves: #RHEL-20526
+- Resolves: #CVE-2023-4001
+
+* Thu Jan 4 2024 Nicolas Frayer <nfrayer@redhat.com> - 2.06-72
+- normal: Remove grub_env_set prefix in grub_try_normal_prefix
+- Resolves: #RHEL-1601
+
+* Thu Oct 19 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-71
+- kern/ieee1275/init: ppc64: Restrict high memory in presence
+  of fadump
+- Resolves: #RHEL-14282
 
 * Tue Aug 29 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-70
 - grub2-mkconfig: Pass all boot params when used by anaconda
-- Resolves: #2203203
-- Resolves: #2212320
-- Resolves: #2221543
+- Resolves: #RHEL-2185
 
 * Thu Aug 24 2023 Nicolas Frayer <nfrayer@redhat.com> - 2.06-69
 - grub2-mkconfig: dont overwrite BLS cmdline if BLSCFG is true
