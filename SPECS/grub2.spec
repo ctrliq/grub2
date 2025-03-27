@@ -525,7 +525,7 @@ fi
 %endif
 
 %changelog
-* Tue Dec 17 2024 Release Engineering <releng@rockylinux.org> - 2.02-160.rocky.0.1
+* Thu Mar 27 2025 Release Engineering <releng@rockylinux.org> - 2.02-160.rocky.0.1
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Porting to 8.10
