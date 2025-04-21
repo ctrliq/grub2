@@ -7,7 +7,7 @@
 Name:                 grub2
 Epoch:                1
 Version:              2.02
-Release:              164%{?dist}.rocky.0.1
+Release:              165%{?dist}.rocky.0.1
 Summary:              Bootloader with support for Linux, Multiboot and more
 Group:                System Environment/Base
 License:              GPLv3+
@@ -525,13 +525,17 @@ fi
 %endif
 
 %changelog
-* Tue Apr 08 2025 Release Engineering <releng@rockylinux.org> - 2.02-164.rocky.0.1
+* Mon Apr 21 2025 Release Engineering <releng@rockylinux.org> - 2.02-165.rocky.0.1
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Porting to 8.10
 - Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
 - Cleaning up grup.macro extra signing certs
 - Use rocky-sb-certs for secure boot signing
+
+* Thu Apr 17 2025 Nicolas Frayer <nfrayer@redhat.com> - 2.02-165
+- fs/ext2: Rework of OOB read patch
+- Resolves: #RHEL-86553
 
 * Fri Apr 4 2025 Leo Sandoval <lsandova@redhat.com> - 2.02-164
 - Bump NVR to sign the build
