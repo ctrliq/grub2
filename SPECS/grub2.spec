@@ -16,7 +16,7 @@
 Name: grub2
 Epoch: 1
 Version: 2.06
-Release: 104%{?dist}
+Release: 114%{?dist}
 Summary: Bootloader with support for Linux, Multiboot and more
 License: GPLv3+
 URL: http://www.gnu.org/software/grub/
@@ -34,6 +34,7 @@ Source9: strtoull_test.c
 Source10: 20-grub.install
 Source11: grub.patches
 Source12: sbat.csv.in
+Source13: gen_grub_cfgstub
 
 
 %include %{SOURCE1}
@@ -362,22 +363,12 @@ if test -f ${EFI_HOME}/grub.cfg; then
 fi
 
 # create a stub grub2 config in EFI
-BOOT_UUID=$(%{name}-probe --target=fs_uuid ${GRUB_HOME})
-GRUB_DIR=$(%{name}-mkrelpath ${GRUB_HOME})
-
-cat << EOF > ${EFI_HOME}/grub.cfg.stb
-search --no-floppy --root-dev-only --fs-uuid --set=dev ${BOOT_UUID}
-set prefix=(\$dev)${GRUB_DIR}
-export \$prefix
-configfile \$prefix/grub.cfg
-EOF
+gen_grub_cfgstub $GRUB_HOME $EFI_HOME || :
 
 if test -f ${EFI_HOME}/grubenv; then
     cp -a ${EFI_HOME}/grubenv ${EFI_HOME}/grubenv.rpmsave
     mv --force ${EFI_HOME}/grubenv ${GRUB_HOME}/grubenv
 fi
-
-mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 
 %files common -f grub.lang
 %dir %{_libdir}/grub/
@@ -548,7 +539,7 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
-* Tue Apr 22 2025 Release Engineering <releng@rockylinux.org> - 2.06-104
+* Thu Nov 06 2025 Release Engineering <releng@rockylinux.org> - 2.06-114
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel9 sbat entry based on shim-review feedback ticket no. 194
 - Adding prod cert
@@ -556,6 +547,46 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 - Cleaning up grup.macro extra signing certs
 - Adding Rocky testing CA, CERT and sbat files
 - Use DER for ppc64le builds from rocky-sb-certs (Louis Abel)
+
+* Thu Aug 28 2025 Leo Sandoval <lsandova@redhat.com> 2.06-114
+- 20-grub.install: Skip BLS removal when entry type is type2
+- Resolves: #RHEL-108008
+
+* Thu Aug 7 2025 Nicolas Frayer <nfrayer@redhat.com> 2.06-113
+- sbat: add new sbat entry for centos
+- Resolves: #RHEL-108060
+
+* Tue Jul 29 2025 Leo Sandoval <lsandova@redhat.com> 2.06-112
+- Set correctly the memory attributes for the kernel PE sections
+- Resolves: #RHEL-106075
+
+* Tue Jul 29 2025 Nicolas Frayer <nfrayer@redhat.com> 2.06-111
+- spec/posttrans: move grub config stub creation out of spec
+- Resolves: #RHEL-69944
+
+* Fri Jun 6 2025 Nicolas Frayer <nfrayer@redhat.com> - 2.06-110
+- osdep/linux/getroot: Detect DDF container similar to IMSM
+- Resolves: #RHEL-44336
+
+* Mon Jun 2 2025 Leo Sandoval <lsandova@redhat.com> 2.06-109
+- Handle special kernel parameter characters properly
+- Resolves: #RHEL-64297
+
+* Wed May 21 2025 Nicolas Frayer <nfrayer@redhat.com> - 2.06-108
+- ieee1275: Appended signature support
+- Resolves: #RHEL-24742
+
+* Wed May 14 2025 Nicolas Frayer <nfrayer@redhat.com> - 2.06-107
+- Remove BLS fake config in case of kernel removal
+- Resolves: #RHEL-83915
+
+* Wed May 14 2025 Nicolas Frayer <nfrayer@redhat.com> - 2.06-106
+- sbat: bump grub sbat for new shim release
+- Resolves: #RHEL-91278
+
+* Tue Apr 15 2025 Nicolas Frayer <nfrayer@redhat.com> - 2.06-105
+- ppc/mkimage: SBAT support on powerpc
+- Resolves: #RHEL-87421
 
 * Thu Apr 3 2025 Nicolas Frayer <nfrayer@redhat.com> 2.06-104
 - fs/xfs: Sync with latest xfs upstream
