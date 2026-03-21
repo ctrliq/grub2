@@ -7,7 +7,7 @@
 Name:                 grub2
 Epoch:                1
 Version:              2.02
-Release:              169%{?dist}.rocky.0.1
+Release:              170%{?dist}.1.rocky.0.1
 Summary:              Bootloader with support for Linux, Multiboot and more
 Group:                System Environment/Base
 License:              GPLv3+
@@ -528,13 +528,21 @@ fi
 %endif
 
 %changelog
-* Fri Oct 10 2025 Release Engineering <releng@rockylinux.org> - 2.02-169.rocky.0.1
+* Sat Mar 21 2026 Release Engineering <releng@rockylinux.org> - 2.02-170.rocky.0.1
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Porting to 8.10
 - Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
 - Cleaning up grup.macro extra signing certs
 - Use rocky-sb-certs for secure boot signing
+
+* Thu Feb 19 2026 Therese Cornell <tcornell@redhat.com> - 2.02-170.1
+- Fixes CVE-2025-61662 Missing unregister call for gettext command may lead to use-after-free
+- Resolves: #RHEL-141583
+
+* Thu Jan 22 2026 Nicolas Frayer <nfrayer@redhat.com> - 2.02-170
+- fs/xfs/ppc64le: Update xfs code to fix install on 4KB block size
+- Resolves: #RHEL-142208
 
 * Wed Sep 10 2025 Leo Sandoval <lsandova@redhat.com> - 2.02-169
 - Run mkconfig when GRUB_ENABLE_BLSCFG is false
