@@ -7,7 +7,7 @@
 Name:                 grub2
 Epoch:                1
 Version:              2.02
-Release:              170%{?dist}.1.rocky.0.2
+Release:              170%{?dist}.2.rocky.0.2
 Summary:              Bootloader with support for Linux, Multiboot and more
 Group:                System Environment/Base
 License:              GPLv3+
@@ -528,13 +528,17 @@ fi
 %endif
 
 %changelog
-* Thu Apr 02 2026 Release Engineering <releng@rockylinux.org> - 2.02-170.rocky.0.2
+* Thu Jun 11 2026 Release Engineering <releng@rockylinux.org> - 2.02-170.rocky.0.2
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194
 - Porting to 8.10
 - Cleaning up grup.macro extra signing certs and updating rocky test CA and CERT
 - Cleaning up grup.macro extra signing certs
 - Use rocky-sb-certs for secure boot signing
+
+* Mon May 18 2026 Nicolas Frayer <nfrayer@redhat.com> - 2.02-170.2
+- Bump sbat to grub,5
+- Resolves: #RHEL-177648
 
 * Thu Feb 19 2026 Therese Cornell <tcornell@redhat.com> - 2.02-170.1
 - Fixes CVE-2025-61662 Missing unregister call for gettext command may lead to use-after-free
