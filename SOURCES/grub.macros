@@ -423,19 +423,21 @@ if [ -x /usr/bin/rpm-sign ]; then				\
 		 --output empty.signed				\
 	APPENDED_SIG_SIZE="$(stat -c '%s' empty.signed)"	\
 	rm empty.{un,}signed					\
-fi								\
 # FIXME: using this prefix is fragile, must be done properly	\
-./grub-mkimage -O %{1} -o %{2}.orig				\\\
-	-p '/grub2' -d grub-core				\\\
-	-x %{3}							\\\
-	--appended-signature-size ${APPENDED_SIG_SIZE}		\\\
-	${GRUB_MODULES}						\
-if [ -x /usr/bin/rpm-sign ]; then				\
-	truncate -s -${APPENDED_SIG_SIZE} %{2}.orig		\
+	./grub-mkimage -O %{1} -o %{2}.orig			\\\
+		-s %{SOURCE14}					\\\
+		-p '/grub2' -d grub-core			\\\
+		-x %{3}						\\\
+		--appended-signature-size ${APPENDED_SIG_SIZE}	\\\
+		${GRUB_MODULES}					\
 	rpm-sign --key %{4}					\\\
 		 --lkmsign %{2}.orig				\\\
 		 --output %{2}					\
 else								\
+	./grub-mkimage -O %{1} -o %{2}.orig			\\\
+		-p '/grub2' -d grub-core			\\\
+		-x %{3}						\\\
+		${GRUB_MODULES}					\
 	mv %{2}.orig %{2}					\
 fi								\
 %{nil}
@@ -584,7 +586,6 @@ cp docs/grub-dev.info						\\\
 	$RPM_BUILD_ROOT%{_infodir}/%{name}-dev.info		\
 install -d -m 0700 ${RPM_BUILD_ROOT}%{efi_esp_dir}/		\
 install -d -m 0700 ${RPM_BUILD_ROOT}/boot/%{name}/		\
-install -d -m 0700 ${RPM_BUILD_ROOT}/boot/loader/entries	\
 install -d -m 0700 ${RPM_BUILD_ROOT}/boot/%{name}/themes/system	\
 install -d -m 0700 ${RPM_BUILD_ROOT}%{_sysconfdir}/default	\
 install -d -m 0700 ${RPM_BUILD_ROOT}%{_sysconfdir}/sysconfig	\
@@ -602,7 +603,6 @@ ln -s ../boot/%{name}/grub.cfg					\\\
 %defattr(-,root,root,-)						\
 %config(noreplace) %{_sysconfdir}/%{name}.cfg			\
 %ghost %config(noreplace) %attr(0600,root,root)/boot/%{name}/grub.cfg	\
-%dir %attr(0700,root,root)/boot/loader/entries			\
 %attr(0644,root,root) %config(noreplace) /etc/dnf/protected.d/%{name}-%{1}.conf \
 %ifarch ppc64le						\
 %dir %{_libdir}/grub/%{2}/					\
@@ -636,7 +636,6 @@ ln -s ../boot/%{name}/grub.cfg					\\\
 %endif								\
 %attr(0700,root,root)/boot/%{name}/fonts			\
 %attr(0700,root,root)/usr/bin/gen_grub_cfgstub			\
-%dir %attr(0700,root,root)/boot/loader/entries			\
 %ghost %config(noreplace) %attr(0600,root,root)/boot/%{name}/grub.cfg	\
 %ghost %config(noreplace) %verify(not mtime) %attr(0700,root,root)%{efi_esp_dir}/grub.cfg	\
 %config(noreplace) %verify(not size mode md5 mtime) /boot/%{name}/grubenv	\

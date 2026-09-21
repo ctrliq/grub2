@@ -13,83 +13,88 @@
 # and it is *awful* to update this.
 %global gnulibversion 9f48fb992a3d7e96610c4ce8be969cff2d61a01b
 
-Name: grub2
-Epoch: 1
-Version: 2.06
-Release: 114%{?dist}
-Summary: Bootloader with support for Linux, Multiboot and more
-License: GPLv3+
-URL: http://www.gnu.org/software/grub/
-Obsoletes: grub < 1:0.98
-Source0: https://ftp.gnu.org/gnu/grub/grub-%{tarversion}.tar.xz
-Source1: grub.macros
-Source2: gnulib-%{gnulibversion}.tar.gz
-Source3: 99-grub-mkconfig.install
-Source4: http://unifoundry.com/pub/unifont/unifont-13.0.06/font-builds/unifont-13.0.06.pcf.gz
-Source5: theme.tar.bz2
-Source6: gitignore
-Source7: bootstrap
-Source8: bootstrap.conf
-Source9: strtoull_test.c
-Source10: 20-grub.install
-Source11: grub.patches
-Source12: sbat.csv.in
-Source13: gen_grub_cfgstub
-
+Name:		grub2
+Epoch:		1
+Version:	2.06
+Release:	134%{?dist}.rocky.0.2
+Summary:	Bootloader with support for Linux, Multiboot and more
+License:	GPLv3+
+URL:		http://www.gnu.org/software/grub/
+Obsoletes:	grub < 1:0.98
+Source0:	https://ftp.gnu.org/gnu/grub/grub-%{tarversion}.tar.xz
+Source1:	grub.macros
+Source2:	gnulib-%{gnulibversion}.tar.gz
+Source3:	99-grub-mkconfig.install
+Source4:	http://unifoundry.com/pub/unifont/unifont-13.0.06/font-builds/unifont-13.0.06.pcf.gz
+Source5:	theme.tar.bz2
+Source6:	gitignore
+Source7:	bootstrap
+Source8:	bootstrap.conf
+Source9:	strtoull_test.c
+Source10:	20-grub.install
+Source11:	grub.patches
+Source12:	sbat.csv.in
+Source13:	gen_grub_cfgstub
+Source14:	sbat.ppc.csv
+Source15:	95-set-boot-entry.install
 
 %include %{SOURCE1}
 
-%ifarch x86_64 aarch64 ppc64le
+%ifarch x86_64 aarch64
 %define sb_ca		%{_datadir}/pki/sb-certs/secureboot-ca-%{_arch}.cer
 %define sb_cer		%{_datadir}/pki/sb-certs/secureboot-grub2-%{_arch}.cer
+%endif
+%ifarch ppc64le
+%define sb_ca          %{_datadir}/pki/sb-certs/secureboot-ca-%{_arch}.cer
+%define sb_cer         %{_datadir}/pki/sb-certs/secureboot-kernel-%{_arch}.cer
 %endif
 
 %if 0%{?centos}
 
 %ifarch x86_64 aarch64 ppc64le
-%define sb_key		rockylinuxsecurebootkey
+%define sb_key rockylinuxsecurebootkey
 %endif
 %else
 %ifarch x86_64 aarch64
-%define sb_key		rockylinuxsecurebootkey
+%define sb_key rockylinuxsecurebootkey
 %endif
 %ifarch ppc64le
-%define sb_key		rockylinuxsecurebootkey
+%define sb_key rockylinuxsecurebootkey
 %endif
 
 %endif
 
 
-BuildRequires: gcc efi-srpm-macros
-BuildRequires: flex bison binutils python3
-BuildRequires: ncurses-devel xz-devel bzip2-devel
-BuildRequires: freetype-devel libusb-devel
-BuildRequires: fuse-devel
-BuildRequires: rpm-devel rpm-libs
-BuildRequires: autoconf automake device-mapper-devel
-BuildRequires: freetype-devel gettext-devel git
-BuildRequires: texinfo
-BuildRequires: dejavu-sans-fonts
-BuildRequires: help2man
+BuildRequires:	gcc efi-srpm-macros
+BuildRequires:	flex bison binutils python3
+BuildRequires:	ncurses-devel xz-devel bzip2-devel
+BuildRequires:	freetype-devel libusb-devel
+BuildRequires:	fuse-devel
+BuildRequires:	rpm-devel rpm-libs
+BuildRequires:	autoconf automake device-mapper-devel
+BuildRequires:	freetype-devel gettext-devel git
+BuildRequires:	texinfo
+BuildRequires:	dejavu-sans-fonts
+BuildRequires:	help2man
 # For %%_userunitdir macro
-BuildRequires: systemd
+BuildRequires:	systemd
 %ifarch %{efi_arch}
-BuildRequires: pesign >= 0.99-8
+BuildRequires:	pesign >= 0.99-8
 %endif
 %ifarch aarch64 ppc64le x86_64
-BuildRequires: system-sb-certs
+BuildRequires:	system-sb-certs
 %endif
 %if %{?_with_ccache: 1}%{?!_with_ccache: 0}
-BuildRequires: ccache
+BuildRequires:	ccache
 %endif
 
-ExcludeArch: s390 s390x
-Obsoletes: %{name} <= %{evr}
+ExcludeArch:	s390 s390x
+Obsoletes:	%{name} <= %{evr}
 
 %if 0%{with_legacy_arch}
-Requires: %{name}-%{legacy_package_arch} = %{evr}
+Requires:	%{name}-%{legacy_package_arch} = %{evr}
 %else
-Requires: %{name}-%{package_arch} = %{evr}
+Requires:	%{name}-%{package_arch} = %{evr}
 %endif
 
 %global desc \
@@ -106,9 +111,9 @@ hardware devices.\
 %{desc}
 
 %package common
-Summary: grub2 common layout
-BuildArch: noarch
-Conflicts: grubby < 8.40-18
+Summary:	grub2 common layout
+BuildArch:	noarch
+Conflicts:	grubby < 8.40-18
 Requires(post): util-linux
 
 %description common
@@ -116,10 +121,10 @@ This package provides some directories which are required by various grub2
 subpackages.
 
 %package tools
-Summary: Support tools for GRUB.
-Obsoletes: %{name}-tools < %{evr}
-Requires: %{name}-common = %{epoch}:%{version}-%{release}
-Requires: gettext os-prober which file
+Summary:	Support tools for GRUB.
+Obsoletes:	%{name}-tools < %{evr}
+Requires:	%{name}-common = %{epoch}:%{version}-%{release}
+Requires:	gettext os-prober which file
 Requires(pre):	dracut
 Requires(post):	dracut
 
@@ -129,10 +134,10 @@ This subpackage provides tools for support of all platforms.
 
 %ifarch x86_64
 %package tools-efi
-Summary: Support tools for GRUB.
-Requires: gettext os-prober which file
-Requires: %{name}-common = %{epoch}:%{version}-%{release}
-Obsoletes: %{name}-tools < %{evr}
+Summary:	Support tools for GRUB.
+Requires:	gettext os-prober which file
+Requires:	%{name}-common = %{epoch}:%{version}-%{release}
+Obsoletes:	%{name}-tools < %{evr}
 
 %description tools-efi
 %{desc}
@@ -140,21 +145,21 @@ This subpackage provides tools for support of EFI platforms.
 %endif
 
 %package tools-minimal
-Summary: Support tools for GRUB.
-Requires: gettext
-Requires: %{name}-common = %{epoch}:%{version}-%{release}
-Obsoletes: %{name}-tools < %{evr}
+Summary:	Support tools for GRUB.
+Requires:	gettext
+Requires:	%{name}-common = %{epoch}:%{version}-%{release}
+Obsoletes:	%{name}-tools < %{evr}
 
 %description tools-minimal
 %{desc}
 This subpackage provides tools for support of all platforms.
 
 %package tools-extra
-Summary: Support tools for GRUB.
-Requires: gettext os-prober which file
-Requires: %{name}-tools-minimal = %{epoch}:%{version}-%{release}
-Requires: %{name}-common = %{epoch}:%{version}-%{release}
-Obsoletes: %{name}-tools < %{evr}
+Summary:	Support tools for GRUB.
+Requires:	gettext os-prober which file
+Requires:	%{name}-tools-minimal = %{epoch}:%{version}-%{release}
+Requires:	%{name}-common = %{epoch}:%{version}-%{release}
+Obsoletes:	%{name}-tools < %{evr}
 
 %description tools-extra
 %{desc}
@@ -169,16 +174,16 @@ This subpackage provides tools for support of all platforms.
 
 %if 0%{with_emu_arch}
 %package emu
-Summary: GRUB user-space emulation.
-Requires: %{name}-tools-minimal = %{epoch}:%{version}-%{release}
+Summary:	GRUB user-space emulation.
+Requires:	%{name}-tools-minimal = %{epoch}:%{version}-%{release}
 
 %description emu
 %{desc}
 This subpackage provides the GRUB user-space emulation support of all platforms.
 
 %package emu-modules
-Summary: GRUB user-space emulation modules.
-Requires: %{name}-tools-minimal = %{epoch}:%{version}-%{release}
+Summary:	GRUB user-space emulation modules.
+Requires:	%{name}-tools-minimal = %{epoch}:%{version}-%{release}
 
 %description emu-modules
 %{desc}
@@ -260,6 +265,7 @@ rm -vf ${RPM_BUILD_ROOT}/%{_sbindir}/%{name}-macbless
 # Install kernel-install scripts
 install -d -m 0755 %{buildroot}%{_prefix}/lib/kernel/install.d/
 install -D -m 0755 -t %{buildroot}%{_prefix}/lib/kernel/install.d/ %{SOURCE10}
+install -D -m 0755 -t %{buildroot}%{_prefix}/lib/kernel/install.d/ %{SOURCE15}
 install -D -m 0755 -t %{buildroot}%{_prefix}/lib/kernel/install.d/ %{SOURCE3}
 install -d -m 0755 %{buildroot}%{_sysconfdir}/kernel/install.d/
 # Install systemd user service to set the boot_success flag
@@ -297,6 +303,12 @@ ln -s ../%{name}-systemd-integration.service \
 	%{nil}
 
 %undefine buildsubdir
+
+%check
+%if 0%{with_efi_arch}
+pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubefiname} -n0 -c %{sb_cer}
+pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubeficdname} -n0 -c %{sb_cer}
+%endif
 
 %pre tools
 if [ -f /boot/%{name}/user.cfg ]; then
@@ -370,11 +382,81 @@ if test -f ${EFI_HOME}/grubenv; then
     mv --force ${EFI_HOME}/grubenv ${GRUB_HOME}/grubenv
 fi
 
+%if "%{platform}" == "pc"
+%posttrans pc
+set -eu
+set -o pipefail
+
+SYS_FIRMWARE_EFI_DIR=/sys/firmware/efi
+BOOT_DIR=/boot
+
+find_grub_devices() {
+    local boot_device
+    local component_devs=()
+    local block_devs=()
+
+    # Exit if UEFI system running
+    if test -d $SYS_FIRMWARE_EFI_DIR ; then
+	exit 0
+    fi
+
+    # grub2-probe is required for device finding
+    if ! command -v grub2-probe &>/dev/null; then
+	exit 0;
+    fi
+
+    # Get block devices where GRUB is located. We assume GRUB is on the same device
+    # as /boot partition is. In case that device is an md (Multiple Device) device, all
+    # of the component devices of such a device are considered.
+    boot_device=$(grub2-probe --target=device $BOOT_DIR)
+
+    # Check if a given device is an md (Multiple Device) device
+    # It is expected that the "mdadm" command is available,
+    # if it's not it is assumed the device is not an md device.
+    if command -v mdadm &>/dev/null && \
+       mdadm --detail --verbose --brief "$boot_device" &> /dev/null; then
+	out=$(mdadm --detail --verbose --brief "$boot_device")
+	# output would look like:
+	#    ARRAY /dev/md0 level=raid1 num-devices=2 metadata=1.2 name=localhost.localdomain:0 UUID=c4acea6e:d56e1598:91822e3f:fb26832c disable=line-too-long devices=/dev/vda1,/dev/vdb1
+	for d in $(echo "$out" | sed -n -e 's/.* devices=\([^ ]*\).*/\1/p' | sed 's/,/ /g'); do
+	    component_devs+=("$d")
+	done
+    else
+	component_devs+=("$boot_device")
+    fi
+
+    # Get blocks from partitions
+    for d in "${component_devs[@]}"; do
+	block_devs+=("$(lsblk -spnlo name "$d" | tail -1)")
+    done
+
+    # Filter those GRUB blocks
+    for d in "${block_devs[@]}"; do
+	if dd if="$d" bs=446 count=1 status=none | grep -aq "GRUB"; then
+	    echo "$d"
+	fi
+    done
+}
+
+grub_install () {
+    if ! command -v grub2-install &>/dev/null; then
+	exit 0
+    fi
+    for d in $(find_grub_devices); do
+	echo "Installing on $d" >&2
+	grub2-install "$d"
+    done
+}
+
+grub_install || :
+%endif
+
 %files common -f grub.lang
 %dir %{_libdir}/grub/
 %dir %{_datarootdir}/grub/
 %attr(0700,root,root) %dir %{_sysconfdir}/grub.d
 %{_prefix}/lib/kernel/install.d/20-grub.install
+%{_prefix}/lib/kernel/install.d/95-set-boot-entry.install
 %{_prefix}/lib/kernel/install.d/99-grub-mkconfig.install
 %dir %{_datarootdir}/grub
 %exclude %{_datarootdir}/grub/*
@@ -539,14 +621,94 @@ fi
 %endif
 
 %changelog
-* Thu Nov 06 2025 Release Engineering <releng@rockylinux.org> - 2.06-114
-- Removing redhat old cert sources entries (Sherif Nagy)
-- Preserving rhel9 sbat entry based on shim-review feedback ticket no. 194
-- Adding prod cert
-- Porting to Rocky Linux 9
-- Cleaning up grup.macro extra signing certs
-- Adding Rocky testing CA, CERT and sbat files
-- Use DER for ppc64le builds from rocky-sb-certs (Louis Abel)
+* Mon Sep 21 2026 Release Engineering <releng@rockylinux.org> - 1:2.06-134.rocky.0.2
+- Update certs (jdieter)
+- Replace sbat with Rocky Linux sbat (label)
+- Change bug tracker URL (label)
+- Ensure appended release in sbat is removed
+
+* Wed Jul 29 2026 Marta Lewandowska <mlewando@redhat.com> 2.06-134
+- Add pesigcheck to check for correct SB signature on UEFI
+- Resolves: RHEL-188360
+
+* Fri Jul 24 2026 Leo Sandoval <lsandova@redhat.com> - 2.06-133
+- Run grub2-install automatically on grub2-pc posttrans
+- Resolves: #RHEL-216339
+
+* Mon Jul 21 2026 Josue Hernandez <josherna@redhat.com> - 2.06-132
+- Remove creation of /boot/loader/entries
+- Resolves: #RHEL-212729
+
+* Mon Jul 06 2026 Rolv Apneseth <rapneset@redhat.com> - 2.06-131
+- mdraid: fix metadata 1.0 detection in userspace utilities on IEEE1275
+- grub-install: use search.fs_uuid for RAID1 on IEEE1275
+- Resolves: #RHEL-186902
+
+* Wed Jul 01 2026 Josue Hernandez <josherna@redhat.com> 2.06-130
+- Wait for initrmafs and kernel to be installed before set default kernel
+- Resolves: #RHEL-191464
+
+* Thu Jun 18 2026 Nicolas Frayer <nfrayer@redhat.com> 2.06-129
+- ieee1275/powerpc: implements fibre channel discovery for ofpathname
+- Resolves: #RHEL-53369
+
+* Fri Jun 05 2026 Nicolas Frayer <nfrayer@redhat.com> 2.06-128
+- CentOS: Sign grub with 802
+- Resolves: #RHEL-182487
+
+* Fri May 29 2026 Josue Hernandez <josherna@redhat.com> 2.06-127
+- Change login error message for more user frienly version
+- resolves: #RHEL-180631
+
+* Mon Mar 09 2026 Josue Hernandez <josherna@redhat.com> 2.06-126
+- kern/efi/mm: Change grub_efi_mm_add_regions() to keep track of map allocation size
+- Resolves: #RHEL-148310
+
+* Thu Mar 05 2026 Nicolas Frayer <nfrayer@redhat.com> 2.06-125
+- ppc64le/sbat: Add an sbat CSV file for ppc64le
+- Resolves: #RHEL-146555
+
+* Fri Feb 13 2026 Marta Lewandowska <mlewando@redhat.com> 2.06-124
+- ppc64le: Pointing to the right cert after redhat-release change
+- Related: #RHEL-24742
+
+* Fri Feb 06 2026 Nicolas Frayer <nfrayer@redhat.com> 2.06-123
+- ppc/mkimage/appendedsig: Upstream code sync for alignment and sbat
+- Related: #RHEL-24742
+
+* Wed Feb 04 2026 Nicolas Frayer <nfrayer@redhat.com> 2.06-122
+- Fix several security issues about module unloading and file handling
+- Resolved: #RHEL-141594
+- Resolves: #CVE-2025-54771 #CVE-2025-61661
+- Resolves: #CVE-2025-61662 #CVE-2025-61663 #CVE-2025-61664
+
+* Fri Dec 05 2025 Leo Sandoval <lsandova@redhat.com> 2.06-121
+- rpminspect: disable abidiff inspections
+- Resolves: #RHEL-106446
+
+* Wed Dec 03 2025 Nicolas Frayer <nfrayer@redhat.com> 2.06-120
+- appendedsig: Fix grub-mkimage with an unaligned appended signature size
+- Related: #RHEL-24742
+
+* Mon Nov 17 2025 Nicolas Frayer <nfrayer@redhat.com> 2.06-119
+- ieee1275: Upstream patches for appended signature support
+- Related: #RHEL-24742
+
+* Tue Nov 04 2025 Leo Sandoval <lsandova@redhat.com> 2.06-118
+- spec: Update RHEL x86_64 and aarch64 signing key to redhatsecureboot802
+- Resolves: #RHEL-126136
+
+* Fri Oct 31 2025 Leo Sandoval <lsandova@redhat.com> 2.06-117
+- Rebuilt to sign grub with new key
+- Resolves: #RHEL-124983
+
+* Tue Oct 28 2025 Leo Sandoval <lsandova@redhat.com> 2.06-116
+- Disable annobin stack protection check
+- Resolves: #RHEL-45712
+
+* Mon Sep 08 2025 Leo Sandoval <lsandova@redhat.com> 2.06-115
+- Fix the fallback mechanism when menu entries fail to boot
+- Resolves: RHEL-109456
 
 * Thu Aug 28 2025 Leo Sandoval <lsandova@redhat.com> 2.06-114
 - 20-grub.install: Skip BLS removal when entry type is type2
