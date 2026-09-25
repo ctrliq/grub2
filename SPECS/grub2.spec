@@ -79,6 +79,7 @@ BuildRequires:	help2man
 # For %%_userunitdir macro
 BuildRequires:	systemd
 %ifarch %{efi_arch}
+BuildRequires: /usr/bin/pesigcheck
 BuildRequires:	pesign >= 0.99-8
 %endif
 %ifarch aarch64 ppc64le x86_64
@@ -306,8 +307,13 @@ ln -s ../%{name}-systemd-integration.service \
 
 %check
 %if 0%{with_efi_arch}
-pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubefiname} -n0 -c %{sb_cer}
-pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubeficdname} -n0 -c %{sb_cer}
+%ifarch aarch64
+%global sb_verify_cert %{_datadir}/pki/sb-certs/rocky-grub2-aarch64.der
+%else
+%global sb_verify_cert %{_datadir}/pki/sb-certs/rocky-grub2.der
+%endif
+pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubefiname} -n0 -c %{sb_verify_cert}
+pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubeficdname} -n0 -c %{sb_verify_cert}
 %endif
 
 %pre tools
@@ -626,6 +632,8 @@ grub_install || :
 - Replace sbat with Rocky Linux sbat (label)
 - Change bug tracker URL (label)
 - Ensure appended release in sbat is removed
+- Require pesigcheck explicitly for EFI signature verification
+- Use the packaged DER signing certificates for pesigcheck
 
 * Wed Jul 29 2026 Marta Lewandowska <mlewando@redhat.com> 2.06-134
 - Add pesigcheck to check for correct SB signature on UEFI
