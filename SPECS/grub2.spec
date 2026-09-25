@@ -621,7 +621,7 @@ grub_install || :
 %endif
 
 %changelog
-* Mon Sep 21 2026 Release Engineering <releng@rockylinux.org> - 1:2.06-134.rocky.0.2
+* Fri Sep 25 2026 Release Engineering <releng@rockylinux.org> - 1:2.06-134.rocky.0.2
 - Update certs (jdieter)
 - Replace sbat with Rocky Linux sbat (label)
 - Change bug tracker URL (label)
