@@ -16,7 +16,7 @@
 Name:                 grub2
 Epoch:                5
 Version:              2.06
-Release:              114.0.3%{?dist}
+Release:              114.0.4%{?dist}
 Summary:              Bootloader with support for Linux, Multiboot and more
 License:              GPLv3+
 URL:                  http://www.gnu.org/software/grub/
@@ -573,6 +573,9 @@ fi
 %endif
 
 %changelog
+* Mon Oct 19 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.06-114.0.4
+- Release bump for the LTS 9.6 (.el9_6_ciq) rebuild.
+
 * Fri Jul 31 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.06-114.0.3
 - Release bump + format cleanup: %{?dist} moved to end of Release, .ciq marker
   dropped (per releng review of the el8 fix). Needed for el9.2 specifically:
