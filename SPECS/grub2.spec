@@ -576,6 +576,8 @@ fi
 * Sat Dec 05 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.06-114.0.5
 - Fix CVE-2025-61662: unregister gettext command on gettext module unload
   (use-after-free). RHEL 2.06-114.1 backport, patch 0481 verbatim.
+- Fix CVE-2025-54771: grub_dl_unref after fs->fs_close (filesystem UAF).
+  RHEL 2.06-122 backport, patch 0482 (renumbered from 0528).
 
 * Mon Oct 19 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.06-114.0.4
 - Release bump for the LTS 9.6 (.el9_6_ciq) rebuild.
