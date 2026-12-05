@@ -580,6 +580,8 @@ fi
   RHEL 2.06-122 backport, patch 0482 (renumbered from 0528).
 - Fix CVE-2025-61663, CVE-2025-61664: unregister commands on module unload
   (normal/main UAF). RHEL 2.06-122 backport, patches 0483/0484 (0530/0531).
+- Fix CVE-2025-61661: usbtest use correct string length fields (OOB access).
+  RHEL 2.06-122 backport, patches 0485/0486 (0532/0533).
 
 * Mon Oct 19 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.06-114.0.4
 - Release bump for the LTS 9.6 (.el9_6_ciq) rebuild.
