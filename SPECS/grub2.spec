@@ -16,7 +16,7 @@
 Name:                 grub2
 Epoch:                5
 Version:              2.06
-Release:              114.0.3%{?dist}
+Release:              114.0.5%{?dist}
 Summary:              Bootloader with support for Linux, Multiboot and more
 License:              GPLv3+
 URL:                  http://www.gnu.org/software/grub/
@@ -573,6 +573,19 @@ fi
 %endif
 
 %changelog
+* Sat Dec 05 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.06-114.0.5
+- Fix CVE-2025-61662: unregister gettext command on gettext module unload
+  (use-after-free). RHEL 2.06-114.1 backport, patch 0481 verbatim.
+- Fix CVE-2025-54771: grub_dl_unref after fs->fs_close (filesystem UAF).
+  RHEL 2.06-122 backport, patch 0482 (renumbered from 0528).
+- Fix CVE-2025-61663, CVE-2025-61664: unregister commands on module unload
+  (normal/main UAF). RHEL 2.06-122 backport, patches 0483/0484 (0530/0531).
+- Fix CVE-2025-61661: usbtest use correct string length fields (OOB access).
+  RHEL 2.06-122 backport, patches 0485/0486 (0532/0533).
+
+* Mon Oct 19 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.06-114.0.4
+- Release bump for the LTS 9.6 (.el9_6_ciq) rebuild.
+
 * Fri Jul 31 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.06-114.0.3
 - Release bump + format cleanup: %{?dist} moved to end of Release, .ciq marker
   dropped (per releng review of the el8 fix). Needed for el9.2 specifically:

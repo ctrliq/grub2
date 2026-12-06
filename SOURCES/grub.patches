@@ -477,3 +477,9 @@ Patch0477: 0477-10_linux.in-escape-kernel-option-characters-properly.patch
 Patch0478: 0478-blscfg-check-if-variable-is-escaped-before-consideri.patch
 Patch0479: 0479-osdep-linux-getroot-Detect-DDF-container-similar-to-.patch
 Patch0480: 0480-Set-correctly-the-memory-attributes-for-the-kernel-P.patch
+Patch0481: 0481-gettext-gettext-Unregister-gettext-command-on-module.patch
+Patch0482: 0482-kern-file-Call-grub_dl_unref-after-fs-fs_close.patch
+Patch0483: 0483-normal-main-Unregister-commands-on-module-unload.patch
+Patch0484: 0484-tests-lib-functional_test-Unregister-commands-on-mod.patch
+Patch0485: 0485-commands-usbtest-Use-correct-string-length-field.patch
+Patch0486: 0486-commands-usbtest-Ensure-string-length-is-sufficient-.patch
