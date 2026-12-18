@@ -1,0 +1,99 @@
+---
+# CIQ pv2 patch config for grub2, applied by automation/new_branch.sh on top of
+# Rocky's patched import (git.rockylinux.org/staging/rpms/grub2). Files referenced
+# below live in pv2/files/.
+#
+# Format is pv2 srpmproc (github.com/peridotbuild/pv2, docs/srpmproc.md), the
+# same engine Rocky uses for its own patch/grub2 r9.yml. Every action fails
+# loudly when its find text is missing, so an upstream change that moves any
+# of these anchors stops the import instead of silently skipping a CIQ change.
+#
+# Signing is NOT done here: the koji SB builders override %pesign and sign
+# grub2 with ciq_sb_grub2 / ciq_sb_grub2_aarch64 (kojid_secureboot_package_certs).
+patch:
+  # Prod + dev CIQ grub2 leaf certs, used only by %check below.
+  - apply_patch:
+      - filename: "ciq-sb-certs.patch"
+
+  # Outrank Rocky's Epoch 1 and the 5:2.06-114.0.x CIQ grub2 already shipped.
+  - search_and_replace:
+      - target: specfile
+        regex: true
+        find: "^Epoch:\\s+1$"
+        replace: "Epoch:\t\t5"
+        count: 1
+
+  - append_release:
+      - suffix: ".ciq.1"
+        enabled: true
+
+  - search_and_replace:
+      - target: specfile
+        find: "Source12:\tsbat.csv.in"
+        replace: "Source12:\tsbat.csv.in\nSource1101:\tciq_sb_grub2.der\nSource1102:\tciq_sb_grub2_aarch64.der\nSource1103:\tciq_dev_sb_grub2.der\nSource1104:\tciq_dev_sb_grub2_aarch64.der"
+        count: 1
+
+      # Rocky checks against its own grub2 cert; ours is signed by the CIQ key
+      # (prod koji) or the CIQ Dev key (koji dev). Accept either, never unsigned.
+      - target: specfile
+        find: |
+          %ifarch aarch64
+          %global sb_verify_cert %{_datadir}/pki/sb-certs/rocky-grub2-aarch64.der
+          %else
+          %global sb_verify_cert %{_datadir}/pki/sb-certs/rocky-grub2.der
+          %endif
+          pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubefiname} -n0 -c %{sb_verify_cert}
+          pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubeficdname} -n0 -c %{sb_verify_cert}
+        replace: |
+          %ifarch aarch64
+          %global ciq_sb_verify_certs %{SOURCE1102} %{SOURCE1104}
+          %else
+          %global ciq_sb_verify_certs %{SOURCE1101} %{SOURCE1103}
+          %endif
+          for efi in %{grubefiname} %{grubeficdname}; do
+              ok=0
+              for c in %{ciq_sb_verify_certs}; do
+                  pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/$efi -n0 -c $c && ok=1 && break
+              done
+              test $ok = 1 || { echo "ERROR: $efi is not signed by a CIQ grub2 key" >&2; exit 1; }
+          done
+        count: 1
+
+  # Extra SBAT entry; Rocky's own lines stay. Pinned to Rocky's current
+  # grub.rocky generation so a Rocky SBAT bump forces a review here.
+  - search_and_replace:
+      - target: "SOURCES/sbat.csv.in"
+        find: "grub.rocky,2,Rocky Linux,grub2,@@VERSION_RELEASE@@,mail:security@rockylinux.org"
+        replace: "grub.rocky,2,Rocky Linux,grub2,@@VERSION_RELEASE@@,mail:security@rockylinux.org\ngrub.ciq_rocky,1,Rocky Linux (CIQ modified),grub2,@@VERSION_RELEASE@@,mailto:secureboot@ciq.com"
+        count: 1
+
+  # ciq-shim Requires ciq-grub2-efi-<arch>; grub2 in turn requires the CIQ shim.
+  - search_and_replace:
+      - target: "SOURCES/grub.macros"
+        find: "Provides:\t%{name}-efi = %{evr}"
+        replace: "Provides:\t%{name}-efi = %{evr}\t\t\t\t\t\\\nProvides:\tciq-grub2 = %{evr}\t\t\t\t\t\\\nProvides:\tciq-grub2-%{1} = %{evr}\t\t\t\t\\\nRequires:\tciq-shim >= 15.8"
+        count: 1
+
+      # Build grub2-pc-modules on x86_64; without it grub2-pc is uninstallable
+      # and cannot upgrade in lockstep ("protected package" removal error).
+      - target: "SOURCES/grub.macros"
+        find: |
+          %ifarch x86_64
+          %global with_efi_common 1
+          %global with_legacy_modules 0
+        replace: |
+          %ifarch x86_64
+          %global with_efi_common 1
+          %global with_legacy_modules 1
+        count: 1
+
+  - spec_changelog:
+      - name: "Jason Rodriguez"
+        email: "jrodriguez@ciq.com"
+        line:
+          - Epoch 5 so CIQ grub2 outranks Rocky's and earlier CIQ LTS builds
+          - Add grub.ciq_rocky SBAT entry
+          - Provide ciq-grub2 / ciq-grub2-<efiarch>, Require ciq-shim
+          - Verify EFI binaries against the CIQ grub2 signing certs in %%check
+          - Build grub2-pc-modules on x86_64
+...
