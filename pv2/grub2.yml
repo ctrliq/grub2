@@ -1,0 +1,9 @@
+# CIQ pv2 patch config for grub2 on LTS 9.2, applied by automation/new_branch.sh.
+#
+# The upstream for this branch is the CIQ grub2 LTS 9.2 shipped signed,
+# 5:2.06-114.0.5 (pinned in automation/upstream.conf). LTS 9.2 can't follow
+# Rocky's grub2 (it needs libdevmapper DM_1_02_197, which 9.2 doesn't ship), so
+# later fixes are backported here as patches (pv2/files/) on that signed base.
+#
+# Format is pv2 srpmproc (github.com/peridotbuild/pv2, docs/srpmproc.md).
+patch: []
