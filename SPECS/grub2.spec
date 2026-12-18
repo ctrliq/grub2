@@ -14,9 +14,9 @@
 %global gnulibversion 9f48fb992a3d7e96610c4ce8be969cff2d61a01b
 
 Name:		grub2
-Epoch:		1
+Epoch:		5
 Version:	2.06
-Release:	134%{?dist}.rocky.0.2
+Release:	134%{?dist}.rocky.0.2.ciq.1
 Summary:	Bootloader with support for Linux, Multiboot and more
 License:	GPLv3+
 URL:		http://www.gnu.org/software/grub/
@@ -34,6 +34,10 @@ Source9:	strtoull_test.c
 Source10:	20-grub.install
 Source11:	grub.patches
 Source12:	sbat.csv.in
+Source1101:	ciq_sb_grub2.der
+Source1102:	ciq_sb_grub2_aarch64.der
+Source1103:	ciq_dev_sb_grub2.der
+Source1104:	ciq_dev_sb_grub2_aarch64.der
 Source13:	gen_grub_cfgstub
 Source14:	sbat.ppc.csv
 Source15:	95-set-boot-entry.install
@@ -308,12 +312,17 @@ ln -s ../%{name}-systemd-integration.service \
 %check
 %if 0%{with_efi_arch}
 %ifarch aarch64
-%global sb_verify_cert %{_datadir}/pki/sb-certs/rocky-grub2-aarch64.der
+%global ciq_sb_verify_certs %{SOURCE1102} %{SOURCE1104}
 %else
-%global sb_verify_cert %{_datadir}/pki/sb-certs/rocky-grub2.der
+%global ciq_sb_verify_certs %{SOURCE1101} %{SOURCE1103}
 %endif
-pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubefiname} -n0 -c %{sb_verify_cert}
-pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubeficdname} -n0 -c %{sb_verify_cert}
+for efi in %{grubefiname} %{grubeficdname}; do
+    ok=0
+    for c in %{ciq_sb_verify_certs}; do
+        pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/$efi -n0 -c $c && ok=1 && break
+    done
+    test $ok = 1 || { echo "ERROR: $efi is not signed by a CIQ grub2 key" >&2; exit 1; }
+done
 %endif
 
 %pre tools
@@ -627,6 +636,13 @@ grub_install || :
 %endif
 
 %changelog
+* Fri Dec 18 2026 Jason Rodriguez <jrodriguez@ciq.com> - 5:2.06-134.rocky.0.2.ciq.1
+- Epoch 5 so CIQ grub2 outranks Rocky's and earlier CIQ LTS builds
+- Add grub.ciq_rocky SBAT entry
+- Provide ciq-grub2 / ciq-grub2-<efiarch>, Require ciq-shim
+- Verify EFI binaries against the CIQ grub2 signing certs in %%check
+- Build grub2-pc-modules on x86_64
+
 * Fri Sep 25 2026 Release Engineering <releng@rockylinux.org> - 1:2.06-134.rocky.0.2
 - Update certs (jdieter)
 - Replace sbat with Rocky Linux sbat (label)
