@@ -5,9 +5,9 @@
 %global _configure_gnuconfig_hack 0
 
 Name:                 grub2
-Epoch:                1
+Epoch:                5
 Version:              2.02
-Release:              170%{?dist}.4.rocky.0.3
+Release:              170%{?dist}.4.rocky.0.3.ciq.1
 Summary:              Bootloader with support for Linux, Multiboot and more
 Group:                System Environment/Base
 License:              GPLv3+
@@ -606,6 +606,12 @@ grub_install || :
 %endif
 
 %changelog
+* Sat Dec 19 2026 Jason Rodriguez <jrodriguez@ciq.com> - 5:2.02-170.4.rocky.0.3.ciq.1
+- Epoch 5 so CIQ grub2 outranks Rocky's and earlier CIQ EL8 builds
+- Add grub.ciq_rocky8 SBAT entry
+- Provide ciq-grub2 / ciq-grub2-<efiarch>, Require ciq-shim
+- Build grub2-pc-modules on x86_64
+
 * Tue Nov 24 2026 Release Engineering <releng@rockylinux.org> - 2.02-170.rocky.0.3
 - Removing redhat old cert sources entries (Sherif Nagy)
 - Preserving rhel8 sbat entry based on shim-review feedback ticket no. 194

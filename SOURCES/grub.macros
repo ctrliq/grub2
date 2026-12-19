@@ -222,7 +222,7 @@
 
 %ifarch x86_64
 %global with_efi_common 1
-%global with_legacy_modules 0
+%global with_legacy_modules 1
 %global with_legacy_common 0
 %else
 %global with_efi_common 0
@@ -286,6 +286,9 @@ Requires:	%{name}-tools-minimal >= %{evr}				\
 Requires:	%{name}-tools-extra = %{evr}				\
 Requires:	%{name}-tools = %{evr}					\
 Provides:	%{name}-efi = %{evr}					\
+Provides:	ciq-grub2 = %{evr}					\
+Provides:	ciq-grub2-%{1} = %{evr}				\
+Requires:	ciq-shim >= 15.8					\
 %{?legacy_provides:Provides:	%{name} = %{evr}}			\
 %{-o:Obsoletes:	%{name}-efi < %{evr}}					\
 									\
